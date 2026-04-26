@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 // Vulnerability 1: XSS via dangerouslySetInnerHTML
 function UserProfile({ userData }) {
   return (
-    <div dangerouslySetInnerHTML={{ __html: userData.bio }} />
+    <div>{userData.bio}</div>
   );
 }
 
@@ -15,7 +15,7 @@ function Dashboard() {
 
   const fetchData = async () => {
     // Vulnerability 3: API call over HTTP
-    const response = await fetch(`http://api.example.com/data?key=${API_KEY}`);
+    const response = await fetch(`https://api.example.com/data?key=${API_KEY}`);
     const result = await response.json();
     setData(result);
   };
